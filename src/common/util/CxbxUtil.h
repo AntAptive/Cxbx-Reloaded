@@ -35,6 +35,7 @@
 #include <type_traits>
 #include <vector>
 #include "std_extend.hpp" // for ARRAY_SIZE
+#include <algorithm>
 
 /* This is a linux struct for vectored I/O. See readv() and writev() */
 struct IoVec
@@ -92,17 +93,15 @@ static uint32_t RoundUp(uint32_t dwValue, uint32_t dwMult)
 	return dwValue + dwMult - remainder;
 }
 
-constexpr std::size_t longest_str(const std::vector<std::string_view> &vec)
+constexpr std::size_t longest_str(std::initializer_list<std::string_view> list)
 {
-	if (!vec.empty()) {
-		return std::max_element(vec.begin(), vec.end(),
-			[](const auto &a, const auto &b) {
-				return a.length() < b.length();
-			})->length();
-	}
-	else {
+	if (list.size() == 0) {
 		throw std::logic_error("No strings to compare!");
 	}
+	return std::max_element(list.begin(), list.end(),
+		[](const auto& a, const auto& b) {
+			return a.length() < b.length();
+		})->length();
 }
 
 #endif
