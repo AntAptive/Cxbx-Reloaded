@@ -27,6 +27,7 @@
 
 #include <core\kernel\exports\xboxkrnl.h>
 #include <unordered_map>
+#include <chrono>
 #include <shared_mutex>
 #include "Windows.h"
 #include "assert.h"
