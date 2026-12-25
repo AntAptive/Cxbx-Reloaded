@@ -23,3 +23,6 @@
 
 # All module imports are vendor, remove them from linguist stats chart for accurate stats.
 import/* linguist-vendored
+
+# Patches must keep LF endings or they fail to apply.
+*.patch -text

@@ -3,6 +3,27 @@
 [![GitHub Actions](https://github.com/Cxbx-Reloaded/Cxbx-Reloaded/workflows/GitHub%20CI/badge.svg?event=push)](https://github.com/Cxbx-Reloaded/Cxbx-Reloaded/actions?query=event%3Apush+workflow%3A%22GitHub+CI%22)
 [![Discord](https://img.shields.io/badge/chat-on%20discord-7289da.svg?logo=discord)](https://discord.gg/26Xjx23)
 
+> [!IMPORTANT]
+> **This is a deliberately old version of Cxbx-Reloaded, kept for Jet Set Radio Future.**
+> It is based on `CI-f5b4878`. Newer versions crash the game, so do not sync or update it from upstream.
+> For anything else, use the official [Cxbx-Reloaded](https://github.com/Cxbx-Reloaded/Cxbx-Reloaded).
+
+## Building this version
+
+You need Git, CMake 4 and Visual Studio 2026 with C++ and C# desktop development.
+
+```
+git clone --recurse-submodules https://github.com/AntAptive/CXBX-Reloaded.git
+cd CXBX-Reloaded
+git -C import/cs_x86/third_party/capstone apply ../../../../patches/capstone-cmake4.patch
+cmake -B build -G "Visual Studio 18 2026" -A Win32 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+cmake --build build --config Release
+```
+
+The emulator is then `build/bin/Release/cxbx.exe`. The patch lets Capstone, a submodule, configure with CMake 4.
+
+The rest of this readme is the original one from Cxbx-Reloaded.
+
 Cxbx-Reloaded is an emulator for running Microsoft Xbox (and eventually, Chihiro) games on Microsoft Windows and Wine.
 
 ## System Requirements
