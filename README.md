@@ -16,11 +16,11 @@ You need Git, CMake 4 and Visual Studio 2026 with C++ and C# desktop development
 git clone --recurse-submodules https://github.com/AntAptive/CXBX-Reloaded.git
 cd CXBX-Reloaded
 git -C import/cs_x86/third_party/capstone apply ../../../../patches/capstone-cmake4.patch
-cmake -B build -G "Visual Studio 18 2026" -A Win32 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+cmake -B build -G "Visual Studio 18 2026" -A Win32 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DSDL_LIBC=ON
 cmake --build build --config Release
 ```
 
-The emulator is then `build/bin/Release/cxbx.exe`. The patch lets Capstone, a submodule, configure with CMake 4.
+The emulator is then `build/bin/Release/cxbx.exe`. The patch lets Capstone, a submodule, configure with CMake 4. Without `SDL_LIBC`, SDL2 fails to link on current Visual Studio.
 
 The rest of this readme is the original one from Cxbx-Reloaded.
 
